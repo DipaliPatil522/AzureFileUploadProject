@@ -1,0 +1,35 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Azure File Upload";
+}
+<h2>Upload a file to Azure Blob Storage</h2>
+<form asp-controller="Upload"
+asp-action="Upload"
+method="post"
+enctype="multipart/form-data">
+<div class="mb-3">
+<label for="file" class="form-label">Choose a file</label>
+<input id="file"
+type="file"
+name="file"
+class="form-control"
+required />
+<div class="form-text">Maximum file size: 10 MB.</div>
+</div>
+    <button type="submit" class="btn btn-primary">
+        Upload to Azure
+    </button>
+</form>
+@if (ViewBag.Message is not null)
+{
+    <div class="alert alert-info mt-3" role="status">
+        @ViewBag.Message
+    </div>
+}
+@if (ViewBag.BlobName is not null)
+{
+    <p>Stored blob name: <code>@ViewBag.BlobName</code></p>
+}
+
